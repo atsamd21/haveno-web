@@ -2,7 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Material.Icons;
+using QRCoder;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -127,6 +129,17 @@ public partial class MainWindow : Window
                     if (response.IsSuccessStatusCode)
                     {
                         OnionAddress.Text = GetOnionAddress();
+
+                        using var qrGenerator = new QRCodeGenerator();
+
+                        var qrCodeData = qrGenerator.CreateQrCode(
+                            $"http://{OnionAddress.Text}",
+                            QRCodeGenerator.ECCLevel.Default);
+
+                        var pngByteQRCode = new PngByteQRCode(qrCodeData);
+
+                        using var memoryStream = new MemoryStream(pngByteQRCode.GetGraphic(1));
+                        QrCode.Source = new Bitmap(memoryStream);
                         break;
                     }
 

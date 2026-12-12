@@ -43,7 +43,7 @@
                 </Grid>
             </Border>
             <Border Grid.Row="1" Padding="12" x:Name="Home">
-                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
                     <Button Content="Start"
                             Grid.Row="0"
                             Margin="0,0,0,8"
@@ -67,9 +67,15 @@
                             x:Name="OpenBrowserButton"
                             Click="OnOpenBrowserClick" />
 
+                    <Image Grid.Row="3"
+                           Width="150" Height="150"
+                           Stretch="Uniform"
+                           x:Name="QrCode"
+                           RenderOptions.BitmapInterpolationMode="None"/>
+
                     <Button Content="Quit"
                             Classes="quit"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
                             Click="OnQuitClick"
