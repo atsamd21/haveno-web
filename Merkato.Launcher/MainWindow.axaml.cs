@@ -194,6 +194,11 @@ public partial class MainWindow : Window
         }
         else
         {
+            if (Environment.GetEnvironmentVariable("PATH")?.Split(Path.PathSeparator).Any(x => File.Exists(Path.Combine(x, "torbrowser-launcher"))) ?? false)
+            {
+                return "torbrowser-launcher";
+            }
+
             paths = [
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "tor-browser", "Browser"),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share", "applications")
